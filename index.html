@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sana Özel... ❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: radial-gradient(circle at center, #1b0e24 0%, #07030d 100%);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        /* Premium Cam Efekti */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* Donanım İvmeli Ekran Geçişleri */
+        .screen-fade-in {
+            animation: screenIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
+        }
+        @keyframes screenIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* 3D Hediye Kutusu Tasarımı */
+        .box-container {
+            perspective: 1000px;
+        }
+        .gift-box {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            background: #e11d48;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s ease;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+        /* Kutu Şeridi */
+        .gift-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%;
+            width: 24px; height: 100%;
+            background: #facc15;
+            transform: translateX(-50%);
+        }
+        .gift-box::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 0;
+            width: 100%; height: 24px;
+            background: #facc15;
+            transform: translateY(-50%);
+        }
+        /* Kapağı */
+        .gift-lid {
+            position: absolute;
+            top: -12px; left: -10px;
+            width: 160px; height: 20px;
+            background: #be123c;
+            border-radius: 3px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+            z-index: 10;
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.7s ease;
+        }
+        .gift-lid::before {
+            content: '🎀';
+            position: absolute;
+            top: -24px; left: 50%;
+            transform: translateX(-50%);
+            font-size: 32px;
+        }
+
+        /* Kutu Açılma Efekti */
+        .gift-box.is-open .gift-lid {
+            transform: translateY(-100px) rotateZ(20deg) scale(0.7);
+            opacity: 0;
+        }
+        .gift-box.is-open {
+            transform: scale(0.2);
+            opacity: 0;
+        }
+
+        /* Akıcı CSS Kalpler */
+        .heart-particle {
+            position: absolute;
+            pointer-events: none;
+            will-change: transform;
+            animation: organicFloat 4s linear forwards;
+        }
+        @keyframes organicFloat {
+            0% { transform: translateY(105vh) translateX(0) scale(0.5); opacity: 0; }
+            15% { opacity: 0.85; }
+            85% { opacity: 0.85; }
+            100% { transform: translateY(-10vh) translateX(var(--drift)) scale(1.2); opacity: 0; }
+        }
+
+        /* Çapraz Süzülen Parlak Şarkı Sözleri */
+        .lyric-particle {
+            position: absolute;
+            pointer-events: none;
+            will-change: transform;
+            animation: lyricFloatHorizontal 15s linear forwards;
+            color: #fef08a; /* Parlak Altın Sarısı */
+            text-shadow: 0 0 12px rgba(234, 179, 8, 0.9), 0 0 20px rgba(244, 63, 94, 0.5);
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+            z-index: 10;
+        }
+        @keyframes lyricFloatHorizontal {
+            0% { transform: translateX(0) translateY(0) scale(0.85); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.9; }
+            100% { transform: translateX(var(--drift-x)) translateY(-30vh) scale(1.15); opacity: 0; }
+        }
+
+        /* Sitem Kutusu Titremesi */
+        @keyframes sitemShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-4px); }
+            40%, 80% { transform: translateX(4px); }
+        }
+        .shake-node { animation: sitemShake 0.4s ease-in-out; }
+
+        /* Sabit Dururken Titreme Efekti (Hayır Butonuna Özel) */
+        @keyframes buttonFeedbackShake {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(0.9) rotate(-3deg); }
+            75% { transform: scale(1.05) rotate(3deg); }
+        }
+        .btn-shake {
+            animation: buttonFeedbackShake 0.2s ease-in-out !important;
+        }
+
+        /* Nabız Atan Kalp Kartı */
+        .heart-geometry {
+            animation: smoothPulse 4s infinite ease-in-out;
+            width: 275px;
+            height: 275px;
+        }
+        @keyframes smoothPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 8px 16px rgba(244,63,94,0.25)); }
+            50% { transform: scale(1.015); filter: drop-shadow(0 12px 24px rgba(244,63,94,0.4)); }
+        }
+
+        /* İnce Kaydırma Çubuğu */
+        .custom-scrollbar::-webkit-scrollbar { width: 3px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.01); }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 10px; }
+        
+        .bear-walking { transition: all 1.8s cubic-bezier(0.25, 1, 0.5, 1); }
+
+        /* Akıcı Buton Geçişleri */
+        #yes-btn, #no-btn {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, opacity 0.3s ease;
+        }
+
+        /* Kalp Birleştirme Oyunu Tasarımları */
+        .half-heart-left {
+            width: 60px; height: 100px;
+            background: #e11d48;
+            border-radius: 60px 60px 0 0;
+            transform: rotate(-45deg);
+            transform-origin: 100% 100%;
+            filter: drop-shadow(0 0 15px rgba(225, 29, 72, 0.6));
+        }
+        .half-heart-right {
+            width: 60px; height: 100px;
+            background: #e11d48;
+            border-radius: 60px 60px 0 0;
+            transform: rotate(45deg);
+            transform-origin: 0% 100%;
+            filter: drop-shadow(0 0 15px rgba(225, 29, 72, 0.6));
+        }
+        .perfect-heart-glowing {
+            animation: heartbeatFast 1s infinite alternate;
+        }
+        @keyframes heartbeatFast {
+            to { transform: scale(1.15); filter: drop-shadow(0 0 25px rgba(225, 29, 72, 0.9)); }
+        }
+
+        /* Kozmik Füzyon Reaktör Arenası */
+        .love-lab-arena {
+            background: rgba(15, 7, 24, 0.7);
+            border: 2px dashed rgba(244, 63, 94, 0.25);
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 30px rgba(244, 63, 94, 0.15), 0 0 20px rgba(0,0,0,0.5);
+            border-radius: 24px;
+        }
+
+        /* Dinamik Enerji Rezonans Titremesi */
+        .resonance-shake {
+            animation: resonanceAct var(--shake-intensity, 0.1s) infinite alternate;
+        }
+        @keyframes resonanceAct {
+            0% { transform: translate(var(--shake-x, 0), var(--shake-y, 0)); }
+            100% { transform: translate(calc(var(--shake-x, 0) * -1), calc(var(--shake-y, 0) * -1)); }
+        }
+
+        /* Dinamik Kalp Atışı Sınıfları */
+        .pulse-dynamic {
+            animation: heartbeatDynamic var(--pulse-speed, 1.5s) infinite ease-in-out;
+        }
+        @keyframes heartbeatDynamic {
+            0%, 100% { transform: scale(1) rotate(var(--rot-angle)); }
+            50% { transform: scale(1.12) rotate(var(--rot-angle)); }
+        }
+
+        /* Yıldız Tozu Kıvılcımları */
+        .stardust-spark {
+            position: absolute;
+            pointer-events: none;
+            width: 5px;
+            height: 5px;
+            background: #facc15;
+            border-radius: 50%;
+            animation: sparkleOut 0.8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+        }
+        @keyframes sparkleOut {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; filter: drop-shadow(0 0 4px #facc15); }
+            100% { transform: translate(var(--sx), var(--sy)) scale(0); opacity: 0; }
+        }
+
+        /* Buhar/Erime Parçacıkları */
+        .steam-particle {
+            position: absolute;
+            pointer-events: none;
+            width: 8px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            filter: blur(2px);
+            animation: steamOut 1s ease-out forwards;
+        }
+        @keyframes steamOut {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.8; }
+            100% { transform: translate(var(--sx), var(--sy)) scale(2); opacity: 0; }
+        }
+
+        /* Özel Tatlı Bildirim Kutusu */
+        .custom-alert-box {
+            animation: slideDownUp 3s ease forwards;
+        }
+        @keyframes slideDownUp {
+            0% { transform: translate(-50%, -100px); opacity: 0; }
+            15% { transform: translate(-50%, 0); opacity: 1; }
+            85% { transform: translate(-50%, 0); opacity: 1; }
+            100% { transform: translate(-50%, -100px); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="w-screen h-[100dvh] flex flex-col items-center justify-center select-none px-4 relative overflow-hidden">
+
+    <!-- Özel Tatlı Uyarı Kutusu -->
+    <div id="custom-alert" class="hidden fixed top-6 left-1/2 -translate-x-1/2 z-50 glass-panel px-6 py-3.5 rounded-2xl text-rose-300 font-semibold text-xs sm:text-sm border border-rose-500/30 shadow-2xl flex items-center gap-2 custom-alert-box max-w-[90%] text-center">
+        <span>📢</span>
+        <span id="custom-alert-msg">Önce şiirin tamamını okumalısın sevgilim... ✍️❤️</span>
+    </div>
+
+    <!-- Dinamik Kalp ve Söz Yağmuru Havuzu -->
+    <div id="stage-particles" class="absolute inset-0 pointer-events-none z-10"></div>
+
+    <!-- 1. ETAP: SÜRPRİZ HEDİYE KUTUSU -->
+    <div id="view-intro" class="z-20 flex flex-col items-center justify-center w-full max-w-sm" style="transition: all 0.5s ease;">
+        <h1 class="text-lg sm:text-xl font-medium text-zinc-300 text-center mb-16 tracking-wider opacity-90 px-4">
+            Bunu senin için hazırladım, dokun ve aç...
+        </h1>
+        
+        <div class="box-container w-[170px] h-[170px] flex items-center justify-center cursor-pointer relative" onclick="openGiftBox()">
+            <div id="target-lid" class="gift-lid"></div>
+            <div id="target-box" class="gift-box rounded-b-lg"></div>
+        </div>
+        
+        <p class="text-[11px] text-zinc-500 mt-16 tracking-widest uppercase opacity-60 animate-pulse">Açmak için kutuya tıkla</p>
+    </div>
+
+    <!-- 2. ETAP: DUYGUSAL ŞİİR EKRANI -->
+    <div id="view-poem" class="hidden text-center z-20 max-w-md w-full glass-panel p-6 sm:p-8 rounded-3xl" style="opacity: 0;">
+        <div class="text-3xl mb-4">✍️</div>
+        <h2 class="text-lg sm:text-xl font-bold text-rose-300 mb-4 tracking-wide">Senin İçin Yazdım...</h2>
+        <p class="text-[10px] text-zinc-500 mb-4 italic tracking-wider animate-pulse">İlerlemek için şiiri en aşağıya kadar kaydır sevgilim...</p>
+        
+        <!-- ŞİİR ALANI (Scroll Dinleniyor) -->
+        <div id="poem-scroll" onscroll="checkPoemScroll(this)" class="w-full text-zinc-200 text-sm sm:text-base leading-relaxed text-left space-y-4 max-h-[260px] overflow-y-auto custom-scrollbar px-2 italic font-serif">
+            <p class="border-l-2 border-rose-500/50 pl-3">
+                Ne kırdım seni bilmeden, ne de eksik sevdim ben,<br>
+                Yine de yollar ayrıldı, anlam veremedim ben.<br>
+                "Senlik değil" dedin bana, sustum çaresizce,<br>
+                Bir kalbin değişmesine karşı gelemedim ben.
+            </p>
+            <p class="border-l-2 border-rose-500/50 pl-3">
+                Bazen bir isim düşüyor gecenin sessizliğine,<br>
+                Bazen bir anı karışıyor gönlümün derinliğine.<br>
+                Unutmak kolay olsaydı belki çoktan giderdim,<br>
+                Ama sevdan yerleşmiş kalbimin en gizli yerine.
+            </p>
+            <p class="border-l-2 border-rose-500/50 pl-3">
+                İstemem geçmişe dönüp yaraları kanatmayı,<br>
+                İstemem gözlerindeki hüznü yeniden yaşatmayı.<br>
+                Yalnız şunu bil isterim, hâlâ bir sevgi varsa;<br>
+                Gel konuşalım, belki başarırız yeniden başlamayı.
+            </p>
+            <p class="border-l-2 border-rose-500/50 pl-3 font-semibold text-rose-300">
+                Eğer kalbinde bana dair bir kıvılcım kaldıysa,<br>
+                Gel, son kez deneyelim yarım kalan aşkımızı.
+            </p>
+        </div>
+
+        <!-- Başlangıçta Kilitli Buton -->
+        <button id="poem-next-btn" onclick="goToQuestion()" class="mt-8 bg-rose-850 opacity-60 text-white font-semibold text-sm px-10 py-3 rounded-full shadow-lg transition-all cursor-not-allowed">
+            Mektubu Oku... ❤️
+        </button>
+    </div>
+
+    <!-- 3. ETAP: İNTERAKTİF SİTEM MATRİSLİ BULMACA SORU PANELİ -->
+    <div id="view-question" class="hidden text-center z-20 max-w-md w-full glass-panel p-6 sm:p-8 rounded-3xl" style="opacity: 0;">
+        <div class="text-4xl mb-4 opacity-90">✨</div>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mb-2 tracking-tight">O kadar koşturmaca bitti...</h2>
+        <p class="text-zinc-400 text-sm font-medium mb-4">Şimdi kalbini bana yeniden açmaya, her şeye bembeyaz bir sayfa ile başlamaya hazır mısın?</p>
+        
+        <!-- MINI OYUN DIPNOTU -->
+        <p class="text-[11px] text-rose-300/80 mb-4 italic font-medium px-4 py-2 bg-rose-950/40 border border-rose-900/40 rounded-2xl">
+            🔍 Dipnot: Engeli aşman için seninle küçük bir oyun oynayalım. Hayır demeyi dene bakalım! 😉
+        </p>
+
+        <!-- SİTEM DUVARI PANELİ -->
+        <div id="matrix-sitem" class="w-full bg-black/40 rounded-2xl p-4 min-h-[60px] max-h-[120px] overflow-y-auto mb-6 text-xs text-rose-400/90 font-medium space-y-2 text-left transition-all duration-300 opacity-0 custom-scrollbar border border-white/5"></div>
+        
+        <div class="flex justify-center items-center gap-4 h-24 relative w-full" id="box-control">
+            <!-- BAŞTA TAMAMEN GİZLENEN EVET BUTONU -->
+            <div id="yes-wrapper" class="z-30 hidden">
+                <button id="yes-btn" onclick="executeHappyEnd()" class="bg-zinc-800 text-zinc-500 cursor-not-allowed opacity-40 font-semibold text-base px-12 py-3.5 rounded-full shadow-xl pointer-events-none transition-all duration-300">
+                    Evet ❤️
+                </button>
+            </div>
+            <!-- SABİT DURAN VE KAYBOLMA RİSKİ OLMAYAN GÜVENLİ HAYIR BUTONU -->
+            <button id="no-btn" onclick="shiftNoTarget()" class="bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm px-10 py-3.5 rounded-full border border-rose-500 transition-all duration-100 whitespace-nowrap z-30">
+                Hayır 🤫
+            </button>
+        </div>
+    </div>
+
+    <!-- 4. ETAP: MUTLU SON EKRANI (KALPLİ ANA MEKTUP) -->
+    <div id="view-success" class="hidden fixed inset-0 w-full h-[100dvh] flex flex-col justify-between items-center py-6 z-30 pointer-events-none" style="opacity: 0;">
+        
+        <!-- PARILDAYAN ASILI TEKTAŞ -->
+        <div id="render-proposal" class="opacity-0 transition-opacity duration-1000 flex flex-col items-center mt-6">
+            <div class="text-5xl drop-shadow-[0_0_20px_rgba(244,63,94,0.5)] animate-bounce">💍❓</div>
+        </div>
+
+        <!-- ANA KALP NOTU KUTUSU (MİLLİMETRİK KÜÇÜLTÜLDÜ) -->
+        <div id="render-parchment" class="opacity-0 transition-opacity duration-1000 w-full max-w-[275px] pointer-events-auto my-auto relative px-2">
+            <div class="heart-geometry bg-rose-600 text-white p-5 sm:p-6 rounded-[35px] sm:rounded-[45px] relative flex flex-col items-center justify-between text-center aspect-square border border-white/20 mx-auto">
+                <!-- Kalp Formu Kulakları -->
+                <div class="absolute inset-0 bg-rose-600 rounded-full -translate-x-1/4 -translate-y-1/4 -z-10 aspect-square w-full"></div>
+                <div class="absolute inset-0 bg-rose-600 rounded-full translate-x-1/4 -translate-y-1/4 -z-10 aspect-square w-full"></div>
+                
+                <!-- Mektup İçeriği -->
+                <h3 class="text-lg sm:text-xl font-bold mb-1 border-b border-white/20 pb-1 w-full text-rose-100 tracking-wide text-center">Canım, Selam... ✨</h3>
+                <p class="text-[9px] text-yellow-300 mb-2 italic tracking-wider animate-pulse text-center">Okuma Kilidi: Aşağıya kaydırarak oku...</p>
+                
+                <!-- Scroll Dinlenen Mektup Alanı -->
+                <div id="letter-scroll" onscroll="checkLetterScroll(this)" class="text-xs sm:text-[13px] font-medium leading-relaxed overflow-y-auto max-h-28 sm:max-h-36 px-1 text-zinc-100 text-left space-y-2.5 custom-scrollbar">
+                    <p>Sınav maratonunu arkanda bıraktığın için senin adına çok mutluyum, o omuzlarındaki yükün hafiflemesini en çok ben istiyordum.</p>
+                    <p>Bizim aramızdaki bağ, sınav stresine veya haftalık soğuk konuşmalara feda edilemeyecek kadar temiz ve özeldi. Ortada ne bir kırgınlık ne de aşamayacağımız bir sorun var.</p>
+                    <p>Geçmişteki o tatsız, enerjisiz günleri geride bırakıp, seninle temiz, bembeyaz bir sayfa açmak istiyorum.</p>
+                    <p>Acele etmene gerek yok, üzerinde hiçbir baskı hissetme. Eğer içinde hala o eski günlerin sıcaklığı duruyorsa ve bu güzel hikayeyi yeniden, bu sefer gerçek anlamda el ele yazmak istersen; ben buradayım, seni bekliyorum. ❤️</p>
+                </div>
+
+                <!-- HAZIRLAYAN MUHARREM İMZASI -->
+                <div class="w-full border-t border-white/20 mt-2 pt-1 text-center">
+                    <span class="text-[11px] font-bold tracking-widest text-yellow-300 uppercase drop-shadow-[0_0_8px_rgba(253,224,71,0.6)]">
+                        Hazırlayan: Muharrem
+                    </span>
+                </div>
+            </div>
+
+            <!-- SON OYUNA GEÇİŞ BUTONU -->
+            <div class="w-full flex justify-center mt-6">
+                <button id="merge-game-btn" onclick="goToMergeGame()" class="bg-zinc-700 opacity-60 text-zinc-400 font-bold text-xs px-8 py-3 rounded-full shadow-lg pointer-events-auto transition-all cursor-not-allowed">
+                    Buzlarımızı Eritelim... ❄️🔥
+                </button>
+            </div>
+        </div>
+
+        <!-- PÜRÜSZÜZ AYICIK KAVUŞMA ALANI -->
+        <div class="w-full max-w-sm relative h-20 overflow-visible px-8 mb-2">
+            <!-- Erkek Ayıcık (Sol) -->
+            <div id="bear-m" class="bear-walking absolute left-4 bottom-2 w-10 h-10">
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="25" cy="25" r="15" fill="#8B5A2B"/><circle cx="75" cy="25" r="15" fill="#8B5A2B"/>
+                    <ellipse cx="50" cy="75" r="22" fill="#8B5A2B"/><circle cx="50" cy="45" r="25" fill="#8B5A2B"/>
+                    <ellipse cx="50" cy="53" r="8" fill="#D2B48C"/><circle cx="50" cy="50" r="2" fill="#000"/>
+                    <circle cx="40" cy="42" r="3" fill="#000"/><circle cx="60" cy="42" r="3" fill="#000"/>
+                    <path d="M 42 63 L 58 69 L 58 63 L 42 69 Z" fill="#EF4444"/>
+                </svg>
+            </div>
+            <!-- Dişi Ayıcık (Sağ) -->
+            <div id="bear-f" class="bear-walking absolute right-4 bottom-2 w-10 h-10">
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="25" cy="25" r="15" fill="#CD853F"/><circle cx="75" cy="25" r="15" fill="#CD853F"/>
+                    <ellipse cx="50" cy="75" r="22" fill="#CD853F"/><circle cx="50" cy="45" r="25" fill="#CD853F"/>
+                    <ellipse cx="50" cy="53" r="8" fill="#FFE4C4"/><circle cx="50" cy="50" r="2" fill="#000"/>
+                    <circle cx="40" cy="42" r="3" fill="#000"/><circle cx="60" cy="42" r="3" fill="#000"/>
+                    <path d="M 20 18 Q 25 10 30 18 Z" fill="#EC4899"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ETAP: BUZLARI ERİTME OYUNU (THE DEFROSTING REACTOR - AAA LEVEL) -->
+    <div id="view-merge-game" class="hidden text-center z-20 max-w-sm w-full glass-panel p-6 sm:p-8 rounded-3xl" style="opacity: 0;">
+        <h2 id="merge-title" class="text-lg sm:text-xl font-bold text-blue-300 mb-2 tracking-wide">Buzları Eritme Reaktörü ❄️🔥</h2>
+        <p id="merge-desc" class="text-zinc-400 text-xs mb-5 leading-relaxed px-2">
+            Biliyorum sevgilim... Araya biraz soğukluk girdi, benden soğudun ama sana olan sevgim aramızdaki tüm o yapay buzları eritmeye fazlasıyla yeter. Sağdaki alevli yarım kalbimi tutup sola sürükleyerek o buzları eritmeye hazır mısın? ❄️🔥
+        </p>
+
+        <!-- TERMAL REAKTÖR ALANI -->
+        <div id="drag-arena" class="love-lab-arena h-48 w-full mb-6 relative">
+            
+            <!-- Quantum Bağlantı Lazer Işını -->
+            <svg id="love-beam-svg" class="absolute inset-0 w-full h-full pointer-events-none z-10">
+                <line id="love-laser" x1="0" y1="0" x2="0" y2="0" stroke="rgba(244, 63, 94, 0.4)" stroke-width="2" stroke-dasharray="4 2" />
+            </svg>
+
+            <!-- SOL YARIM (Buz Tutmuş Soğuk Kalp) -->
+            <div id="snap-target" class="absolute pointer-events-none" style="left: calc(25% - 25px); top: calc(50% - 40px);">
+                <!-- Sıcak Kalp Alt Katman -->
+                <div class="half-heart-left pulse-dynamic" style="--rot-angle: -45deg; --pulse-speed: 1.5s; position: absolute; filter: drop-shadow(0 0 10px #e11d48);"></div>
+                <!-- Mavi Buz Katmanı (Isıyla eriyip şeffaflaşacak) -->
+                <div id="ice-layer" class="half-heart-left" style="--rot-angle: -45deg; position: absolute; background: #38bdf8; filter: drop-shadow(0 0 15px #0284c7) contrast(1.2); opacity: 1; transition: opacity 0.1s ease;"></div>
+                
+                <!-- Buz Efekt Kristali -->
+                <span id="ice-icon" class="absolute left-4 top-8 text-lg z-20 pointer-events-none transition-opacity duration-300">❄️</span>
+            </div>
+
+            <!-- SAĞ YARIM (YALIMLAR SAÇAN TERMİK KÜRE) -->
+            <div id="drag-piece" class="absolute cursor-grab active:cursor-grabbing z-30" style="left: calc(75% - 25px); top: calc(50% - 40px); touch-action: none;">
+                <div id="heart-drag-visual" class="half-heart-right pulse-dynamic" style="--rot-angle: 45deg; --pulse-speed: 1.5s; background: linear-gradient(to top, #f59e0b, #ef4444); filter: drop-shadow(0 0 15px #f59e0b);"></div>
+                <!-- Sürükleme Enerji Parıltısı -->
+                <div id="drag-glow" class="absolute inset-0 w-20 h-20 -translate-x-6 -translate-y-6 rounded-full border border-yellow-500/20 animate-pulse pointer-events-none"></div>
+                <!-- Sıcak Ateş İkonu -->
+                <span class="absolute right-4 top-8 text-lg z-20 pointer-events-none">🔥</span>
+            </div>
+        </div>
+
+        <div id="reactor-status" class="text-xs text-blue-400 font-bold tracking-widest uppercase animate-pulse">
+            Sıcaklık: -15°C (Donmuş) ❄️
+        </div>
+    </div>
+
+    <!-- 6. ETAP: FİNAL WHATSAPP KAVUŞMA PANAROMASI -->
+    <div id="view-final-whatsapp" class="hidden text-center z-20 max-w-sm w-full glass-panel p-6 sm:p-8 rounded-3xl" style="opacity: 0;">
+        <div class="text-5xl mb-4 animate-bounce">💖✨👑</div>
+        <h2 class="text-xl sm:text-2xl font-bold text-rose-300 mb-4 tracking-wide">Kozmik Füzyon Tamamlandı!</h2>
+        
+        <p class="text-zinc-200 text-sm sm:text-base leading-relaxed mb-8 px-2 font-medium">
+            Tüm zorlu engelleri aştık ve kalbimizdeki buzları erittik sevgilim... Seni WhatsApp sohbetimizde sabırsızlıkla bekliyorum! 😍🚀
+        </p>
+
+        <!-- WHATSAPP YÖNLENDİRME BUTONU -->
+        <a id="wa-direct-btn" href="https://wa.me/" target="_blank" class="inline-flex items-center gap-3 bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-white font-bold text-sm px-10 py-4 rounded-full shadow-lg shadow-emerald-500/30 transition-all">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.665.988 3.311 1.62 5.357 1.621 5.513 0 9.998-4.482 10.002-9.995.002-2.671-1.03-5.182-2.906-7.06C17.227 1.841 14.734 1.01 12.003 1.01c-5.517 0-10.005 4.485-10.009 9.997-.001 1.93.487 3.81 1.411 5.462l-.995 3.637 3.73-.978c1.55.932 3.23 1.411 4.908 1.411zm11.448-7.462c-.3-.15-1.77-.874-2.046-.974-.276-.1-.477-.15-.677.15-.2.3-.777.974-.951 1.174-.174.2-.35.226-.65.076-.3-.15-1.267-.467-2.414-1.492-.893-.797-1.495-1.782-1.67-2.081-.175-.3-.018-.462.13-.61.135-.133.3-.349.45-.523.15-.174.2-.3.3-.5.1-.2.05-.375-.025-.524-.075-.15-.677-1.631-.927-2.23-.243-.587-.49-.507-.677-.517-.174-.008-.375-.01-.576-.01-.2 0-.527.075-.803.375-.276.3-1.053 1.028-1.053 2.507s1.078 2.903 1.228 3.102c.15.2 2.122 3.24 5.141 4.542.718.309 1.278.494 1.716.633.721.23 1.378.198 1.9.12.58-.087 1.77-.724 2.02-1.385.25-.66.25-1.226.175-1.38-.075-.15-.275-.25-.575-.4z"/>
+            </svg>
+            Sohbete Gel, Konuşalım... ❤️
+        </a>
+
+        <!-- HAZIRLAYAN MUHARREM İMZASI -->
+        <div class="mt-8 text-[10px] text-zinc-600 font-bold tracking-widest uppercase opacity-50">
+            Hazırlayan: Muharrem
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================================
+        // KANKA: TELEFON NUMARASI VE TAMAMEN SAMİMİ DOĞAL "MUHARREM ÜSLUBU" WHATSAPP MESAJI
+        // =========================================================================================
+        const MY_PHONE_NUMBER = "905510287255"; 
+        const MESSAGE_TEXT = "Sonunda bütün buzları erittim bak! 🙈 Aramızda hiçbir soğukluk kalmasın artık... Ben de çok özledim seni, hadi gel konuşalım artık... ❤️";
+        const WHATSAPP_LINK = `https://wa.me/${MY_PHONE_NUMBER}?text=${encodeURIComponent(MESSAGE_TEXT)}`;
+
+        window.onload = function() {
+            document.getElementById('wa-direct-btn').href = WHATSAPP_LINK;
+        }
+
+        let noCount = 0;
+        let particleTimer;
+        let lyricTimer;
+        let lyricIndex = 0;
+        let poemReadFinished = false;
+        let letterReadFinished = false;
+        let alertTimeout;
+
+        // Arcade Sound Synth Engine (Web Audio API)
+        let audioCtx;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+        function playSynthBeep(freq, duration, type = "sine") {
+            try {
+                initAudio();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+        
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const boxControl = document.getElementById('box-control');
+        const matrixSitem = document.getElementById('matrix-sitem');
+
+        const matrixPhrases = [
+            "Hayııır olamaaaz! 🥺",
+            "Bi' kere daha düşün bence... 💔",
+            "Bak buraya kadar geldik, yapma... 🤧",
+            "İnat etme ne olur... 🙏",
+            "Gerçekten basıyor musun buna? 😢",
+            "Yaa şaka yapıyorsun di mi? 💕",
+            "Bu buton birazdan tamamen kaybolacak yalnız 🤫"
+        ];
+
+        const sarmasikLyrics = [
+            "Öyle bir taht yaptım ki sana",
+            "Kimsenin gücü yok yerini almaya",
+            "Kor denizden o gül dudağın",
+            "Söyle şimdi kimden yana",
+            "Gönlün var mı bende sarmaşık",
+            "Yol mu karmaşık?",
+            "Her neyse alıştık belki aşk bu sırnaşık",
+            "Öldür dersin ölmez de"
+        ];
+
+        // Şiir Okuma Kontrolü
+        function checkPoemScroll(el) {
+            if (poemReadFinished) return;
+            if (el.scrollTop + el.clientHeight >= el.scrollHeight - 15) {
+                poemReadFinished = true;
+                const btn = document.getElementById('poem-next-btn');
+                btn.classList.remove('bg-rose-850', 'opacity-60', 'cursor-not-allowed');
+                btn.classList.add('bg-gradient-to-r', 'from-rose-500', 'to-pink-600', 'hover:from-rose-400', 'hover:to-pink-500');
+                btn.style.cursor = 'pointer';
+                playSynthBeep(600, 0.3, 'triangle');
+            }
+        }
+
+        // Mektup Okuma Kontrolü
+        function checkLetterScroll(el) {
+            if (letterReadFinished) return;
+            if (el.scrollTop + el.clientHeight >= el.scrollHeight - 15) {
+                letterReadFinished = true;
+                const btn = document.getElementById('merge-game-btn');
+                btn.classList.remove('bg-zinc-700', 'opacity-60', 'cursor-not-allowed');
+                btn.classList.add('bg-gradient-to-r', 'from-yellow-500', 'to-amber-600', 'hover:from-yellow-400', 'hover:to-amber-500');
+                btn.style.cursor = 'pointer';
+                playSynthBeep(800, 0.4, 'sine');
+            }
+        }
+
+        // Özel Uyarı Sistemi
+        function triggerCustomAlert(message) {
+            const alertBox = document.getElementById('custom-alert');
+            const alertMsg = document.getElementById('custom-alert-msg');
+            alertMsg.innerText = message;
+            alertBox.classList.remove('hidden');
+            clearTimeout(alertTimeout);
+            alertTimeout = setTimeout(() => alertBox.classList.add('hidden'), 3000);
+            playSynthBeep(180, 0.5, 'sawtooth');
+        }
+
+        // Donanım İvmeli Ekran Geçişleri
+        function showScreen(screenId) {
+            const screens = ['view-intro', 'view-poem', 'view-question', 'view-success', 'view-merge-game', 'view-final-whatsapp'];
+            screens.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    if (id === screenId) {
+                        el.classList.remove('hidden');
+                        el.classList.add('screen-fade-in');
+                    } else {
+                        el.classList.add('hidden');
+                        el.classList.remove('screen-fade-in');
+                    }
+                }
+            });
+        }
+
+        // 1. Kutunun Açılması
+        function openGiftBox() {
+            playSynthBeep(440, 0.2);
+            setTimeout(() => playSynthBeep(880, 0.4), 150);
+            document.getElementById('target-lid').style.transform = 'translateY(-120px) rotateZ(20deg)';
+            document.getElementById('target-lid').style.opacity = '0';
+            document.getElementById('target-box').classList.add('is-open');
+            setTimeout(() => showScreen('view-poem'), 800);
+        }
+
+        // 2. Şiirden Sorulara
+        function goToQuestion() {
+            if (!poemReadFinished) {
+                triggerCustomAlert("Şiirimin tamamını okumadan mektuba geçemezsin sevgilim... ✍️❤️");
+                return;
+            }
+            showScreen('view-question');
+        }
+
+        // 3. Hayır Buton Sabit Titreme Mekanizması
+        function shiftNoTarget() {
+            noCount++;
+            playSynthBeep(250, 0.2, 'sawtooth');
+            matrixSitem.style.opacity = "1";
+            
+            noBtn.classList.add('btn-shake');
+            setTimeout(() => noBtn.classList.remove('btn-shake'), 200);
+
+            const activeNodes = matrixSitem.querySelectorAll('.current-node');
+            activeNodes.forEach(node => {
+                node.classList.remove('current-node', 'text-rose-400');
+                node.classList.add('text-zinc-600', 'font-normal');
+            });
+
+            let newSitem = "";
+            if (noCount === 1) {
+                newSitem = "🎮 Oyun başladı! 'Evet' butonu şu an kilitli. Hayır'ı yakalayabilir misin? 😉";
+            } else if (noCount === 2) {
+                newSitem = "🚫 [Sistem]: Güvenlik kilidi devrede. 'Evet' enerjisi %10 doluyor...";
+            } else if (noCount === 3) {
+                newSitem = "⚡ [Sistem]: 'Evet' enerjisi %25 doluyor... Gerçekten inatçısın ha!";
+            } else if (noCount === 4) {
+                newSitem = "🔮 [Sistem]: Güç dalgalanması! Enerji %45... Yakalayamadın ki!";
+            } else if (noCount === 5) {
+                newSitem = "🔥 [Sistem]: Enerji %60... Parmakların yoruldu mu?";
+            } else if (noCount === 6) {
+                newSitem = "🪐 [Sistem]: Enerji %75... Hayır butonu yorulmaya başladı!";
+            } else if (noCount === 7) {
+                newSitem = "💫 [Sistem]: Enerji %90... Limitleri zorluyorsun!";
+            } else if (noCount === 8) {
+                newSitem = "🧬 [Sistem]: Enerji %98... Son bir hamle!";
+            } else if (noCount === 9) {
+                newSitem = "🎉 [Sistem]: TEBRİKLER! Engeli aştın. 'Evet' butonu tamamen aktif hale geldi! ❤️";
+            } else {
+                newSitem = matrixPhrases[(noCount - 1) % matrixPhrases.length];
+            }
+
+            const div = document.createElement('div');
+            div.className = 'current-node text-rose-400 font-semibold transition-all duration-300 shake-node';
+            div.innerText = `⚡ ${newSitem}`;
+            matrixSitem.appendChild(div);
+            matrixSitem.scrollTop = matrixSitem.scrollHeight;
+
+            if (noCount < 9) {
+                yesBtn.innerText = `Evet ❤️ (%${Math.min(98, Math.floor(noCount * 11))})`;
+            } else if (noCount === 9) {
+                playSynthBeep(523, 0.15);
+                setTimeout(() => playSynthBeep(659, 0.15), 100);
+                setTimeout(() => playSynthBeep(783, 0.3), 200);
+
+                // 9. Tıklamada Evet butonunu tamamen sahneye çıkarıyoruz!
+                const yesWrapper = document.getElementById('yes-wrapper');
+                yesWrapper.classList.remove('hidden');
+
+                yesBtn.classList.remove('bg-zinc-800', 'text-zinc-500', 'cursor-not-allowed', 'pointer-events-none', 'opacity-40');
+                yesBtn.classList.add('bg-gradient-to-r', 'from-rose-500', 'to-pink-600', 'hover:from-rose-400', 'hover:to-pink-500', 'text-white', 'scale-110', 'animate-pulse', 'shadow-rose-500/25');
+                yesBtn.style.pointerEvents = "auto";
+                yesBtn.style.cursor = "pointer";
+                yesBtn.innerText = "Evet, Hazırım! ❤️";
+
+                noBtn.innerText = "Pes ettim 🏳️";
+                noBtn.className = "bg-zinc-900 text-zinc-600 font-medium text-xs px-5 py-2 rounded-full border border-zinc-800 z-30 opacity-60";
+                noBtn.onclick = null;
+                noBtn.style.cursor = "default";
+            }
+        }
+
+        // 4. Mektup Bölümü
+        function executeHappyEnd() {
+            showScreen('view-success');
+            particleTimer = setInterval(spawnOrganicHeart, 180);
+            lyricTimer = setInterval(spawnFloatingLyric, 2300);
+
+            const boy = document.getElementById('bear-m');
+            const girl = document.getElementById('bear-f');
+            
+            setTimeout(() => {
+                boy.style.left = 'calc(50% - 20px)';
+                girl.style.right = 'calc(50% - 20px)';
+                setTimeout(() => {
+                    girl.innerHTML = `
+                        <svg viewBox="0 0 100 100" class="w-10 h-10 animate-bounce">
+                            <circle cx="35" cy="45" r="22" fill="#8B5A2B"/>
+                            <circle cx="65" cy="45" r="22" fill="#CD853F"/>
+                            <path d="M 50 48 Q 44 42 38 48 Q 32 54 50 70 Q 68 54 62 48 Q 56 42 50 48 Z" fill="#EF4444"/>
+                        </svg>
+                    `;
+                    boy.style.opacity = "0";
+                    document.getElementById('render-proposal').classList.remove('opacity-0');
+                    document.getElementById('render-parchment').classList.remove('opacity-0');
+                }, 1800);
+            }, 100);
+        }
+
+        // 5. Kalp Birleştirmece Mini Oyununa Geçiş (Okuma Şartı)
+        function goToMergeGame() {
+            if (!letterReadFinished) {
+                triggerCustomAlert("Mektubun tamamını okumadan kalbimizi birleştiremeyiz... 📖💕");
+                return;
+            }
+            clearInterval(lyricTimer); 
+            showScreen('view-merge-game');
+            initializeCosmicReactor(); // Yeni termal fizik motorunu ateşle!
+        }
+
+        // =========================================================
+        // BUZLARI ERİTME OYUN MOTORU (DRAG & ERİME REZONANSI)
+        // =========================================================
+        function initializeCosmicReactor() {
+            const dragPiece = document.getElementById('drag-piece');
+            const dragArena = document.getElementById('drag-arena');
+            const snapTarget = document.getElementById('snap-target');
+            const loveLaser = document.getElementById('love-laser');
+            const statusLabel = document.getElementById('reactor-status');
+            const heartDragVisual = document.getElementById('heart-drag-visual');
+            const iceLayer = document.getElementById('ice-layer');
+            const iceIcon = document.getElementById('ice-icon');
+
+            let isDragging = false;
+            let currentX = 0, currentY = 0;
+            let initialX = 0, initialY = 0;
+            let xOffset = 0, yOffset = 0;
+
+            const targetX = snapTarget.offsetLeft;
+            const targetY = snapTarget.offsetTop;
+
+            // Touch ve Mouse Event Dinleyicileri
+            dragPiece.addEventListener('touchstart', dragStart, {passive: false});
+            dragPiece.addEventListener('touchend', dragEnd, {passive: false});
+            dragPiece.addEventListener('touchmove', drag, {passive: false});
+
+            dragPiece.addEventListener('mousedown', dragStart);
+            document.addEventListener('mouseup', dragEnd);
+            document.addEventListener('mousemove', drag);
+
+            function dragStart(e) {
+                if (e.type === 'touchstart') {
+                    initialX = e.touches[0].clientX - xOffset;
+                    initialY = e.touches[0].clientY - yOffset;
+                } else {
+                    initialX = e.clientX - xOffset;
+                    initialY = e.clientY - yOffset;
+                }
+                if (e.target === dragPiece || dragPiece.contains(e.target)) {
+                    isDragging = true;
+                }
+            }
+
+            function dragEnd() {
+                initialX = currentX;
+                initialY = currentY;
+                isDragging = false;
+            }
+
+            function drag(e) {
+                if (!isDragging) return;
+                e.preventDefault();
+
+                if (e.type === 'touchmove') {
+                    currentX = e.touches[0].clientX - initialX;
+                    currentY = e.touches[0].clientY - initialY;
+                } else {
+                    currentX = e.clientX - initialX;
+                    currentY = e.clientY - initialY;
+                }
+
+                xOffset = currentX;
+                yOffset = currentY;
+
+                // Arena sınırları içinde tut
+                dragPiece.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+
+                // Yıldız kıvılcımları saç (Trail)
+                if (Math.random() > 0.4) {
+                    spawnStardust(dragPiece.offsetLeft + currentX + 20, dragPiece.offsetTop + currentY + 40);
+                }
+
+                calculateQuantumFusion();
+            }
+
+            function calculateQuantumFusion() {
+                const currentPieceX = dragPiece.offsetLeft + xOffset;
+                const currentPieceY = dragPiece.offsetTop + yOffset;
+
+                // İki çekirdek arasındaki mesafe
+                const dx = currentPieceX - targetX;
+                const dy = currentPieceY - targetY;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                const maxDistance = dragArena.offsetWidth * 0.75;
+                const proximityPercent = Math.max(0, Math.min(100, Math.round(100 - (distance / maxDistance) * 100)));
+
+                // Lazer Işınını Çizdir
+                loveLaser.setAttribute('x1', targetX + 30);
+                loveLaser.setAttribute('y1', targetY + 50);
+                loveLaser.setAttribute('x2', currentPieceX + 30);
+                loveLaser.setAttribute('y2', currentPieceY + 50);
+
+                const opacity = 0.1 + (proximityPercent / 100) * 0.9;
+                const strokeWidth = 2 + (proximityPercent / 100) * 8;
+                loveLaser.setAttribute('stroke', `rgba(244, 63, 94, ${opacity})`);
+                loveLaser.setAttribute('stroke-width', strokeWidth);
+
+                // Dinamik Sıcaklık Göstergesi
+                const temp = Math.round(-15 + (proximityPercent * 1.15));
+                statusLabel.innerText = `Sıcaklık: ${temp}°C ${temp >= 100 ? '🔥 (Eridi!)' : temp > 40 ? '☀️ (Eriyor...)' : '❄️'}`;
+
+                // BUZLARI ERİTME ETKİSİ: Yaklaştıkça buz katmanının görünürlüğü düşer
+                const iceOpacity = Math.max(0, 1 - (proximityPercent / 90));
+                iceLayer.style.opacity = iceOpacity;
+
+                if (proximityPercent > 50) {
+                    iceIcon.style.opacity = "0"; // Buz kristali kaybolur
+                } else {
+                    iceIcon.style.opacity = "1";
+                }
+
+                // Buhar Efekti Çıkar (Eriyen Su Buharı)
+                if (proximityPercent > 30 && Math.random() > 0.6) {
+                    spawnSteam(targetX + 30, targetY + 50);
+                    // Cızırdama Sesi Sentezle
+                    playSynthBeep(200 + (proximityPercent * 6), 0.05, 'sawtooth');
+                }
+
+                // Kalp Atış Hızını Mesafe ile Senkronize Et
+                const pulseSpeed = 1.6 - (proximityPercent / 100) * 1.5;
+                heartDragVisual.style.setProperty('--pulse-speed', `${pulseSpeed}s`);
+
+                // Rezonans Sallanma Efektini Reaktöre Uygula
+                if (proximityPercent > 20) {
+                    dragArena.classList.add('resonance-shake');
+                    const shakeIntensity = 0.15 - (proximityPercent / 100) * 0.12;
+                    const shakeRange = (proximityPercent / 100) * 8;
+                    dragArena.style.setProperty('--shake-intensity', `${shakeIntensity}s`);
+                    dragArena.style.setProperty('--shake-x', `${shakeRange}px`);
+                    dragArena.style.setProperty('--shake-y', `${shakeRange}px`);
+                } else {
+                    dragArena.classList.remove('resonance-shake');
+                }
+
+                // MIKNATISLI KİLİTLENME VE SÜPERNOVA (%92 Yakınlıkta tetiklenir)
+                if (proximityPercent >= 92) {
+                    isDragging = false;
+                    loveLaser.setAttribute('stroke-width', '0');
+                    dragPiece.style.pointerEvents = 'none';
+                    dragArena.classList.remove('resonance-shake');
+
+                    // Sağ Çekirdeği Tam Olarak Sol Üzerine Çek
+                    dragPiece.style.transition = 'all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                    dragPiece.style.transform = `translate3d(${targetX - dragPiece.offsetLeft}px, ${targetY - dragPiece.offsetTop}px, 0)`;
+
+                    setTimeout(triggerSupernovaFusion, 260);
+                }
+            }
+
+            // Yıldız Tozu Kıvılcım Üreticisi
+            function spawnStardust(x, y) {
+                const spark = document.createElement('div');
+                spark.className = 'stardust-spark';
+                spark.style.left = x + 'px';
+                spark.style.top = y + 'px';
+
+                const sx = (Math.random() * 80 - 40) + 'px';
+                const sy = (Math.random() * 80 - 40) + 'px';
+                spark.style.setProperty('--sx', sx);
+                spark.style.setProperty('--sy', sy);
+
+                dragArena.appendChild(spark);
+                setTimeout(() => spark.remove(), 800);
+            }
+
+            // Buhar Parçacığı Üreticisi
+            function spawnSteam(x, y) {
+                const steam = document.createElement('div');
+                steam.className = 'steam-particle';
+                steam.style.left = x + 'px';
+                steam.style.top = y + 'px';
+
+                const sx = (Math.random() * 60 - 30) + 'px';
+                const sy = (Math.random() * -80 - 20) + 'px'; // Sadece yukarı fırlasın
+                steam.style.setProperty('--sx', sx);
+                steam.style.setProperty('--sy', sy);
+
+                dragArena.appendChild(steam);
+                setTimeout(() => steam.remove(), 1000);
+            }
+
+            // Süpernova Füzyon Patlaması
+            function triggerSupernovaFusion() {
+                snapTarget.classList.add('hidden');
+                dragPiece.classList.add('hidden');
+
+                const fusionCore = document.createElement('div');
+                fusionCore.className = 'perfect-heart-glowing absolute z-50';
+                fusionCore.style.left = 'calc(50% - 50px)';
+                fusionCore.style.top = 'calc(50% - 50px)';
+                fusionCore.innerHTML = `
+                    <div style="width: 100px; height: 100px; background: #e11d48; transform: rotate(-45deg); border-radius: 50px 50px 0 0; position: relative; filter: drop-shadow(0 0 30px #f43f5e);">
+                        <div style="width: 100px; height: 100px; background: #e11d48; border-radius: 50px; position: absolute; left: 50px; top: 0;"></div>
+                    </div>
+                `;
+                dragArena.appendChild(fusionCore);
+
+                // Görsel Konfeti Patlama Yağmuru (50+ Parçacık)
+                for (let i = 0; i < 45; i++) {
+                    setTimeout(spawnOrganicHeart, i * 20);
+                }
+
+                // Başlığı ve Açıklamayı Güncelle
+                document.getElementById('merge-title').innerText = "Tüm Buzlar Eridi! ❤️";
+                document.getElementById('merge-title').className = "text-xl sm:text-2xl font-black text-rose-400 mb-2 tracking-wide animate-bounce";
+                document.getElementById('merge-desc').innerText = "Kalbimizdeki tüm buzları sıcacık sevgimizle erittik sevgilim... Seni WhatsApp'ta heyecanla bekliyorum! 😍🚀";
+                statusLabel.innerText = "SICAKLIK: +100°C (BAĞLANTI ERİDİ VE BİRLEŞTİ) 🚀";
+                statusLabel.className = "text-xs text-yellow-400 font-black tracking-widest animate-ping";
+
+                // Sevgilin final ekranını okuduktan 3.5 saniye sonra otomatik olarak WhatsApp'a uçuruyoruz!
+                setTimeout(() => {
+                    showScreen('view-final-whatsapp');
+                    setTimeout(() => {
+                        window.location.href = WHATSAPP_LINK;
+                    }, 3500); // 3.5 Saniye Zaman Aşımı
+                }, 2000);
+            }
+        }
+
+        // Kalp Konfetisi Üretici
+        function spawnOrganicHeart() {
+            const viewport = document.getElementById('stage-particles');
+            const node = document.createElement('div');
+            node.className = 'heart-particle';
+            node.innerHTML = ['❤️', '💖', '💝', '💕', '✨'][Math.floor(Math.random() * 5)];
+            node.style.left = Math.random() * 100 + 'vw';
+            node.style.fontSize = Math.random() * 18 + 14 + 'px';
+            
+            const driftAngle = (Math.random() * 40 - 20) + 'vw';
+            node.style.setProperty('--drift', driftAngle);
+            
+            node.style.animationDuration = Math.random() * 2 + 3 + 's';
+            viewport.appendChild(node);
+            
+            setTimeout(() => { node.remove(); }, 4500);
+        }
+
+        // Şarkı Sözü Süzülmesi
+        function spawnFloatingLyric() {
+            if (document.getElementById('view-success').classList.contains('hidden')) return;
+            const viewport = document.getElementById('stage-particles');
+            const node = document.createElement('div');
+            node.className = 'lyric-particle';
+            node.innerText = sarmasikLyrics[lyricIndex % sarmasikLyrics.length];
+            lyricIndex++;
+
+            const fromLeft = Math.random() > 0.5;
+            if (fromLeft) {
+                node.style.left = '-250px';
+                node.style.setProperty('--drift-x', '115vw');
+            } else {
+                node.style.left = '105vw';
+                node.style.setProperty('--drift-x', '-115vw');
+            }
+            
+            node.style.top = (Math.random() * 45 + 15) + 'vh';
+            node.style.animationName = 'lyricFloatHorizontal';
+            viewport.appendChild(node);
+
+            setTimeout(() => { node.remove(); }, 15000);
+        }
+    </script>
+</body>
+</html>
